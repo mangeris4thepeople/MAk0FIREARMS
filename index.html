@@ -489,6 +489,8 @@ form input,form textarea,form select,select,.search-box input,.price-inputs inpu
 details.faq summary{font-family:var(--font-body);font-size:1.3rem;text-transform:none}
 .firearm-note,.cart-note,.age-fine{font-size:1.05rem}
 .notice{font-size:1.15rem}
+.inv-layout.no-stock{display:block}
+.inv-layout.no-stock > div:first-child,.inv-layout.no-stock .inv-toolbar,.inv-layout.no-stock .result-count{display:none}
 </style>
 </head>
 <body>
@@ -663,7 +665,7 @@ details.faq summary{font-family:var(--font-body);font-size:1.3rem;text-transform
         </div>
         <div class="svc reveal">
           <h3>Training for every level</h3>
-          <p>From a free first-time-owner orientation to concealed-carry coursework, our certified instructors teach safety first, marksmanship second.</p>
+          <p>From a free first-time-owner orientation to concealed-carry coursework, certified instructors teach safety first, marksmanship second.</p>
         </div>
       </div>
       <p style="margin-top:2.2rem" class="reveal"><a class="btn btn-ghost" href="#/services">All services &amp; pricing</a></p>
@@ -678,7 +680,7 @@ details.faq summary{font-family:var(--font-body);font-size:1.3rem;text-transform
   <div class="wrap page-hero">
     <p class="eyebrow">Catalog</p>
     <h2>Inventory</h2>
-    <p class="lede" style="margin:.8rem 0 2rem">Live floor stock. Firearms are reserved online and completed in store with a background check — we never ship a firearm to your door. Ammo and accessories ship where law allows.</p>
+    <p class="lede" style="margin:.8rem 0 2rem">New arms are listed here as they hit the case. Firearms are reserved online and completed in store with a background check — we never ship a firearm to your door. Ammo and accessories ship where law allows.</p>
   </div>
   <div class="wrap inv-layout" style="padding-bottom:4rem">
     <div>
@@ -735,8 +737,8 @@ details.faq summary{font-family:var(--font-body);font-size:1.3rem;text-transform
       <p class="result-count" id="resultCount" aria-live="polite"></p>
       <div class="grid grid-3" id="invGrid"></div>
       <div class="empty-state" id="invEmpty" hidden>
-        <p><strong>No matches.</strong></p>
-        <p>Clear a filter or two, or call us — if we don't stock it, we can usually special-order it.</p>
+        <p><strong id="invEmptyTitle">No matches.</strong></p>
+        <p id="invEmptyBody">Clear a filter or two, or call us — if we don't stock it, we can usually special-order it.</p>
       </div>
     </div>
   </div>
@@ -821,23 +823,12 @@ details.faq summary{font-family:var(--font-body);font-size:1.3rem;text-transform
       </div>
       <div class="class-row">
         <span class="class-date">SAT JUL 25</span>
-        <div class="class-info"><strong>Ladies' Intro Night</strong><p>3 hours &middot; women-only small group with our lead female instructor. Rental firearms provided.</p></div>
+        <div class="class-info"><strong>Ladies' Intro Night</strong><p>3 hours &middot; women-only small group led by a certified female instructor. Rental firearms provided.</p></div>
         <span class="class-price">$60</span>
         <a class="btn btn-ghost" href="#/contact" data-class="Ladies' Intro Night — Jul 25">Reserve a seat</a>
       </div>
     </div>
 
-    <h3 style="margin:3rem 0 1.2rem">Instructors</h3>
-    <div class="grid grid-2">
-      <div class="instructor reveal">
-        <span class="avatar" aria-hidden="true">MR</span>
-        <div><strong>Marcus Reyes</strong> — Lead Instructor<p>NRA Certified Pistol &amp; Rifle Instructor, former Army marksmanship coach, 12 years teaching civilians. Known for turning nervous first-timers into confident, safe owners.</p></div>
-      </div>
-      <div class="instructor reveal">
-        <span class="avatar" aria-hidden="true">JK</span>
-        <div><strong>Jenna Kowalski</strong> — Instructor<p>USCCA Certified Instructor and competitive shooter. Runs our women's programs and private one-on-one coaching sessions.</p></div>
-      </div>
-    </div>
     <div class="notice gold" style="margin-top:2rem">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
       <span>Class sizes are capped at 10. Reserving a seat through the contact form holds your spot; payment is collected in store before class day.</span>
@@ -1080,18 +1071,8 @@ details.faq summary{font-family:var(--font-body);font-size:1.3rem;text-transform
    type: "gear"    → standard shipping
    ============================================================ */
 const PRODUCTS = [
-  {id:"hg-glock19",  cat:"Handguns",  brand:"Glock",            name:"G19 Gen5 9mm",                 caliber:"9mm",        price:579,  stock:true,  featured:true,  type:"firearm", specs:["4.02\" barrel","15+1 capacity","nDLC finish","3 mags included"]},
-  {id:"hg-p365",     cat:"Handguns",  brand:"SIG Sauer",        name:"P365 Micro-Compact",           caliber:"9mm",        price:549,  stock:true,  featured:true,  type:"firearm", specs:["3.1\" barrel","10+1 capacity","XRAY3 night sights","17.8 oz"]},
-  {id:"hg-shield",   cat:"Handguns",  brand:"Smith & Wesson",   name:"M&P9 Shield Plus",             caliber:"9mm",        price:449,  stock:false, featured:false, type:"firearm", specs:["3.1\" barrel","Flat-face trigger","10+1 / 13+1 mags"]},
-  {id:"rf-1022",     cat:"Rifles",    brand:"Ruger",            name:"10/22 Carbine",                caliber:".22 LR",     price:319,  stock:true,  featured:true,  type:"firearm", specs:["18.5\" barrel","10-rd rotary mag","Hardwood stock","Perfect first rifle"]},
-  {id:"rf-mp15",     cat:"Rifles",    brand:"Smith & Wesson",   name:"M&P15 Sport III",              caliber:"5.56 NATO",  price:679,  stock:true,  featured:false, type:"firearm", specs:["16\" barrel","Forged receivers","M-LOK handguard"]},
-  {id:"rf-t3x",      cat:"Rifles",    brand:"Tikka",            name:"T3x Lite Bolt-Action",         caliber:"6.5 CM",     price:849,  stock:true,  featured:false, type:"firearm", specs:["22.4\" barrel","Sub-MOA guarantee","6.2 lbs"]},
-  {id:"sg-m500",     cat:"Shotguns",  brand:"Mossberg",         name:"500 Field 12GA",               caliber:"12 GA",      price:429,  stock:true,  featured:false, type:"firearm", specs:["28\" vent-rib barrel","Accu-Set chokes","Dual extractors"]},
-  {id:"sg-a300",     cat:"Shotguns",  brand:"Beretta",          name:"A300 Ultima Semi-Auto",        caliber:"12 GA",      price:899,  stock:false, featured:false, type:"firearm", specs:["Gas-operated","Kick-Off ready stock","Oversized controls"]},
-  {id:"op-strike",   cat:"Optics",    brand:"Vortex",           name:"Strike Eagle 1-8x24 LPVO",     caliber:"—",          price:399,  stock:true,  featured:true,  type:"gear",    specs:["AR-BDC3 reticle","Illuminated","Lifetime VIP warranty"]},
-  {id:"op-507c",     cat:"Optics",    brand:"Holosun",          name:"HS507C-X2 Red Dot",            caliber:"—",          price:339,  stock:true,  featured:false, type:"gear",    specs:["Multi-reticle system","Solar failsafe","50k-hr battery"]},
-  {id:"am-fed9",     cat:"Ammo",      brand:"Federal",          name:"American Eagle 9mm 124gr FMJ", caliber:"9mm",        price:18.99,stock:true,  featured:false, type:"ammo",    specs:["50-round box","Brass case","Range/practice load"]},
-  {id:"ac-pmag",     cat:"Accessories",brand:"Magpul",          name:"PMAG 15 GL9 (CO compliant)",   caliber:"9mm",        price:15.99,stock:true,  featured:false, type:"gear",    specs:["15-round capacity","Fits Glock 19/17","Polymer construction"]},
+  // Empty until real floor stock is listed. Add items in this format:
+  // {id:"hg-example", cat:"Handguns", brand:"Brand", name:"Model", caliber:"9mm", price:0, stock:true, featured:false, type:"firearm", specs:["spec 1","spec 2"]},
 ];
 
 /* Category icons (inline SVG) used as image placeholders — swap for real
@@ -1232,7 +1213,13 @@ function renderInventory(){
   list.sort(sorters[invSort.value]);
   invGrid.innerHTML = list.map(cardHTML).join("");
   invEmpty.hidden = list.length > 0;
-  resultCount.textContent = `${list.length} of ${PRODUCTS.length} products`;
+  const noStock = PRODUCTS.length === 0;
+  document.querySelector(".inv-layout").classList.toggle("no-stock", noStock);
+  document.getElementById("invEmptyTitle").textContent = noStock ? "** CURRENTLY SOLD OUT **" : "No matches.";
+  document.getElementById("invEmptyBody").textContent = noStock
+    ? "The case is empty right now. New arms will be listed here soon. Call us or send a special-order request and we'll reply within one business day with a price and ETA."
+    : "Clear a filter or two, or call us. If we don't stock it, we can usually special-order it.";
+  resultCount.textContent = noStock ? "" : `${list.length} of ${PRODUCTS.length} products`;
   observeReveals();
 }
 ["input","change"].forEach(ev => {
