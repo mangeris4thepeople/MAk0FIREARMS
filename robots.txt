@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update with your live URL after publishing:
-Sitemap: https://www.mak0firearms.com/sitemap.xml
+Sitemap: https://mak0firearms.com/sitemap.xml
